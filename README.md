@@ -83,7 +83,7 @@ No local MongoDB? On macOS:
 
 | Route | Page |
 | --- | --- |
-| `/` | Homepage — hero, capabilities, work grid, coverage map, process, testimonial, quote form |
+| `/` | Homepage — hero, services, work grid, coverage map, process, testimonial, quote form |
 | `/work/:slug` | Individual project page — gallery, before/after slider, facts, brief, approach, result, timeline, related projects |
 | `/privacy-policy` | Privacy policy |
 | `/admin` | CMS (sign-in required) — projects, company details, enquiries, users |

@@ -77,27 +77,6 @@ export const CONTENT_SCHEMA = [
     ]
   },
   {
-    key: 'capabilities',
-    title: 'Capabilities',
-    intro: 'The “what we build” cards.',
-    fields: [
-      sectionLabel,
-      heading,
-      lede,
-      {
-        key: 'items',
-        label: 'Cards',
-        type: 'list',
-        fixed: true,
-        itemLabel: 'Card',
-        fields: [
-          { key: 'title', label: 'Title', type: 'text', max: 60 },
-          { key: 'desc', label: 'Description', type: 'textarea', max: 240 }
-        ]
-      }
-    ]
-  },
-  {
     key: 'services',
     title: 'Services',
     intro: 'The service cards with photos. Clicking a card opens its photos and full description.',

@@ -1,5 +1,4 @@
 import Hero from '../components/Hero'
-import Capabilities from '../components/Capabilities'
 import Services from '../components/Services'
 import Work from '../components/Work'
 import CoverageMap from '../components/CoverageMap'
@@ -17,7 +16,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Capabilities />
       <Services />
       {projects.length > 0 && <Work />}
       {mappable.length > 0 && <CoverageMap />}

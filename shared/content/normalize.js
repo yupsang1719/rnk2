@@ -61,8 +61,16 @@ function cleanField(field, value, fallback, path, ctx) {
       const label = (i) => [...path, field.label, `${field.itemLabel || 'Item'} ${i + 1}`]
       if (field.fixed) {
         // Same items as the original copy, always: only their wording changes.
+        // Links are matched to saved wording by where they go, so adding,
+        // removing or reordering links in defaults.js keeps each label with
+        // its own link; anything else is matched by position.
         const base = Array.isArray(fallback) ? fallback : []
-        return base.map((b, i) => cleanItem(field.fields, isObject(items[i]) ? items[i] : b, b, label(i), ctx))
+        const byHref = base.length > 0 && base.every((b) => isObject(b) && typeof b.href === 'string')
+        const saved = (b, i) => (byHref ? items.find((it) => isObject(it) && it.href === b.href) : items[i])
+        return base.map((b, i) => {
+          const s = saved(b, i)
+          return cleanItem(field.fields, isObject(s) ? s : b, b, label(i), ctx)
+        })
       }
       const max = field.max ?? 20
       if (items.length > max) ctx.problems.push(`${where}: at most ${max}.`)

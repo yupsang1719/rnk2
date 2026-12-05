@@ -4,13 +4,11 @@
  */
 export const CONTENT_DEFAULTS = {
   header: {
+    // Saved wording is matched to these by `href` (see normalize.js).
     navLinks: [
-      { label: 'Capabilities', href: '/#capabilities' },
+      { label: 'Services', href: '/#services' },
       { label: 'Work', href: '/#work' },
-      { label: 'Process', href: '/#process' },
-      // Added after the first three so copy already saved in the CMS (which
-      // is matched by position) keeps lining up with the right link.
-      { label: 'Services', href: '/#services' }
+      { label: 'Process', href: '/#process' }
     ],
     ctaLabel: 'Request a quote',
     // Not editable in the CMS: where the button goes.
@@ -41,20 +39,6 @@ export const CONTENT_DEFAULTS = {
     statGuaranteeLabel: 'Structural guarantee',
     statGuaranteeUnit: 'YR',
     statOnTimeLabel: 'Delivered on time'
-  },
-
-  capabilities: {
-    label: 'SEC.01 / WHAT WE BUILD',
-    heading: 'Capabilities',
-    lede: 'Six disciplines, one company. Every project draws on the same team of designers, engineers and site staff.',
-    items: [
-      { icon: 'extension', title: 'Extensions', desc: 'Single and double-storey extensions that add real living space without a move.' },
-      { icon: 'loft', title: 'Loft & Garage Conversions', desc: 'Turn unused roof and garage space into bedrooms, offices or living rooms.' },
-      { icon: 'newBuild', title: 'New Builds', desc: 'Ground-up homes, from a single plot infill to a full self-build.' },
-      { icon: 'drawings', title: 'Design & Planning Drawings', desc: 'Architectural drawings and planning applications, done in-house from day one.' },
-      { icon: 'structural', title: 'Building Regs & Structural', desc: 'Structural calculations and building regulations sign-off, handled for you.' },
-      { icon: 'management', title: 'Full Project Management', desc: 'One point of contact and one programme from first sketch to final snag.' }
-    ]
   },
 
   services: {
