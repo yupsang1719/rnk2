@@ -1,6 +1,5 @@
-import { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
-import ServiceDialog from './ServiceDialog'
 import { useContent } from '../SiteData'
 import { hidePhotoOnError } from '../utils/imageFallback'
 import { IconArrow, IconCheck } from './icons'
@@ -8,8 +7,6 @@ import { SERVICE_ICONS } from './serviceIcons'
 
 export default function Services() {
   const { c } = useContent('services')
-  const [open, setOpen] = useState(null) // index of the service shown in the dialog
-  const close = useCallback(() => setOpen(null), [])
 
   return (
     <section className="section section--mist" id="services">
@@ -24,12 +21,7 @@ export default function Services() {
             const cover = service.images?.[0]
             return (
               <Reveal as="article" className="service-card" key={i}>
-                <button
-                  type="button"
-                  className="service-card__button"
-                  onClick={() => setOpen(i)}
-                  aria-haspopup="dialog"
-                >
+                <Link to={`/services/${service.slug}`} className="service-card__button">
                   <span className="service-card__media">
                     {cover ? (
                       <img src={cover.thumbUrl} alt={cover.alt || service.title} loading="lazy" onError={hidePhotoOnError} />
@@ -49,7 +41,7 @@ export default function Services() {
                       <IconArrow className="service-card__more-icon" />
                     </span>
                   </span>
-                </button>
+                </Link>
               </Reveal>
             )
           })}
@@ -69,10 +61,6 @@ export default function Services() {
           </div>
         )}
       </div>
-
-      {open !== null && c.items[open] && (
-        <ServiceDialog service={c.items[open]} cta={c.cta} onClose={close} />
-      )}
     </section>
   )
 }

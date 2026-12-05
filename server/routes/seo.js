@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import Project from '../models/Project.js'
+import { getPublishedContent } from '../models/Content.js'
 import { config } from '../config.js'
 
 const router = Router()
@@ -15,14 +16,16 @@ router.get('/robots.txt', (_req, res) => {
   )
 })
 
-// Homepage, About us, privacy policy and every published project. Drafts are never listed.
+// Homepage, About us, service pages, privacy policy and every published project. Drafts are never listed.
 router.get('/sitemap.xml', async (_req, res, next) => {
   try {
+    const services = (await getPublishedContent()).services.items
     const projects = await Project.find({ published: true }, { slug: 1, updatedAt: 1 }).sort({ sortOrder: 1 }).lean()
     const latest = projects.reduce((max, p) => (p.updatedAt > max ? p.updatedAt : max), new Date(0))
     const urls = [
       { loc: '/', lastmod: projects.length ? latest : null },
       { loc: '/about' },
+      ...services.map((s) => ({ loc: `/services/${encodeURIComponent(s.slug)}` })),
       { loc: '/privacy-policy' },
       ...projects.map((p) => ({ loc: `/work/${encodeURIComponent(p.slug)}`, lastmod: p.updatedAt }))
     ]

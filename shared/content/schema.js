@@ -80,7 +80,7 @@ export const CONTENT_SCHEMA = [
   {
     key: 'certifications',
     title: 'Certifications',
-    intro: 'The “certified & registered” logos under the first screen of the homepage. With no certifications, the section is hidden.',
+    intro: 'The “certified & registered” logos just above the quote form on the homepage. With no certifications, the section is hidden.',
     fields: [
       sectionLabel,
       heading,
@@ -105,7 +105,7 @@ export const CONTENT_SCHEMA = [
   {
     key: 'services',
     title: 'Services',
-    intro: 'The service cards with photos. Clicking a card opens its photos and full description.',
+    intro: 'The service cards on the homepage, the Services menu, and each service’s own page (/services/…) with its photos and full description.',
     fields: [
       sectionLabel,
       heading,
@@ -119,9 +119,9 @@ export const CONTENT_SCHEMA = [
         fields: [
           { key: 'title', label: 'Name', type: 'text', max: 60 },
           { key: 'tagline', label: 'Tagline', type: 'text', max: 60, hint: 'Short and punchy, e.g. IMAGINE IT. DESIGN IT. BUILD IT.' },
-          { key: 'summary', label: 'Card text', type: 'textarea', max: 400, hint: 'Shown on the card before it is clicked.' },
-          { key: 'heading', label: 'Full description — heading', type: 'text', max: 120 },
-          { key: 'body', label: 'Full description', type: 'richtext', max: 4000, hint: 'Shown when the card is clicked. Leave a blank line between paragraphs.' },
+          { key: 'summary', label: 'Card text', type: 'textarea', max: 400, hint: 'Shown on the homepage card.' },
+          { key: 'heading', label: 'Service page — heading', type: 'text', max: 120 },
+          { key: 'body', label: 'Service page — text', type: 'richtext', max: 4000, hint: 'Leave a blank line between paragraphs. Short lines become big quotes; longer paragraphs are placed next to the photos in order.' },
           { key: 'images', label: 'Photos', type: 'gallery', max: 24, hint: 'The first photo is shown on the card. Without photos the card shows an icon.' }
         ]
       },
@@ -135,7 +135,10 @@ export const CONTENT_SCHEMA = [
         itemLabel: 'Service',
         fields: [{ key: 'text', label: 'Service', type: 'text', max: 80 }]
       },
-      { key: 'cta', label: 'Button in the full description', type: 'text', max: 40 }
+      { key: 'cta', label: 'Service page — button text', type: 'text', max: 40 },
+      { key: 'back', label: 'Service page — back link', type: 'text', max: 40 },
+      { key: 'otherHeading', label: 'Service page — “other services” heading', type: 'text', max: 60 },
+      { key: 'navAll', label: 'Menu — “all services” link text', type: 'text', max: 40 }
     ]
   },
   {

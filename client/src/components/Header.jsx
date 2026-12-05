@@ -1,36 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { IconArrow, IconChevron } from './icons'
 import { useContent } from '../SiteData'
 import SmartLink from './SmartLink'
 
-export default function Header() {
+const SERVICES_HREF = '/#services'
+
+// A menu item that opens a list of links on hover, click or keyboard.
+function NavDropdown({ id, label, links }) {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [aboutOpen, setAboutOpen] = useState(false)
-  const aboutRef = useRef(null)
-  const { projects, c, content } = useContent('header')
-  const about = content.about
-  const links = c.navLinks.filter((link) => link.href !== '/#work' || projects.length > 0)
-  const aboutLinks = [
-    { label: about.navLabel, href: '/about' },
-    ...(about.team.length > 0 ? [{ label: about.navTeamLabel, href: '/about#team' }] : [])
-  ]
+  const ref = useRef(null)
   const { pathname, hash } = useLocation()
 
-  const closeMenu = () => setOpen(false)
-
-  // Close the About us dropdown on navigation, outside clicks and Escape.
-  useEffect(() => setAboutOpen(false), [pathname, hash])
+  // Close on navigation, outside clicks and Escape.
+  useEffect(() => setOpen(false), [pathname, hash])
   useEffect(() => {
-    if (!aboutOpen) return undefined
+    if (!open) return undefined
     const onPointer = (e) => {
-      if (!aboutRef.current?.contains(e.target)) setAboutOpen(false)
+      if (!ref.current?.contains(e.target)) setOpen(false)
     }
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        setAboutOpen(false)
-        aboutRef.current?.querySelector('button')?.focus()
+        setOpen(false)
+        ref.current?.querySelector('button')?.focus()
       }
     }
     document.addEventListener('pointerdown', onPointer)
@@ -39,7 +31,48 @@ export default function Header() {
       document.removeEventListener('pointerdown', onPointer)
       document.removeEventListener('keydown', onKey)
     }
-  }, [aboutOpen])
+  }, [open])
+
+  return (
+    <li className={`nav-dropdown${open ? ' is-open' : ''}`} ref={ref}>
+      <button
+        type="button"
+        className="nav-dropdown__toggle"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label}
+        <IconChevron className="nav-dropdown__chevron" aria-hidden="true" />
+      </button>
+      <ul id={id} className="nav-dropdown__menu">
+        {links.map((link) => (
+          <li key={link.href} className={link.divider ? 'nav-dropdown__divider' : undefined}>
+            <SmartLink to={link.href}>{link.label}</SmartLink>
+          </li>
+        ))}
+      </ul>
+    </li>
+  )
+}
+
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { projects, c, content } = useContent('header')
+  const { about, services } = content
+  const links = c.navLinks.filter((link) => link.href !== '/#work' || projects.length > 0)
+
+  const serviceLinks = [
+    ...services.items.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+    { label: services.navAll, href: SERVICES_HREF, divider: true }
+  ]
+  const aboutLinks = [
+    { label: about.navLabel, href: '/about' },
+    ...(about.team.length > 0 ? [{ label: about.navTeamLabel, href: '/about#team' }] : [])
+  ]
+
+  const closeMenu = () => setOpen(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -63,33 +96,16 @@ export default function Header() {
 
         <nav className="site-nav" aria-label="Primary">
           <ul className="site-nav__links">
-            {links.map((link, i) => (
-              <li key={i}>
-                <SmartLink to={link.href}>{link.label}</SmartLink>
-              </li>
-            ))}
-            <li
-              className={`nav-dropdown${aboutOpen ? ' is-open' : ''}`}
-              ref={aboutRef}
-            >
-              <button
-                type="button"
-                className="nav-dropdown__toggle"
-                aria-expanded={aboutOpen}
-                aria-controls="about-menu"
-                onClick={() => setAboutOpen((v) => !v)}
-              >
-                {about.navLabel}
-                <IconChevron className="nav-dropdown__chevron" aria-hidden="true" />
-              </button>
-              <ul id="about-menu" className="nav-dropdown__menu">
-                {aboutLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link to={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
+            {links.map((link, i) =>
+              link.href === SERVICES_HREF ? (
+                <NavDropdown key={i} id="services-menu" label={link.label} links={serviceLinks} />
+              ) : (
+                <li key={i}>
+                  <SmartLink to={link.href}>{link.label}</SmartLink>
+                </li>
+              )
+            )}
+            <NavDropdown id="about-menu" label={about.navLabel} links={aboutLinks} />
           </ul>
           <SmartLink to={c.ctaHref} className="btn btn--primary">
             {c.ctaLabel}
@@ -121,9 +137,17 @@ export default function Header() {
         aria-label="Mobile"
       >
         {links.map((link, i) => (
-          <SmartLink key={i} to={link.href} onClick={closeMenu}>
-            {link.label}
-          </SmartLink>
+          <Fragment key={i}>
+            <SmartLink to={link.href} onClick={closeMenu}>
+              {link.label}
+            </SmartLink>
+            {link.href === SERVICES_HREF &&
+              services.items.map((s) => (
+                <Link key={s.slug} to={`/services/${s.slug}`} className="mobile-menu__sub" onClick={closeMenu}>
+                  {s.title}
+                </Link>
+              ))}
+          </Fragment>
         ))}
         {aboutLinks.map((link) => (
           <Link key={link.href} to={link.href} onClick={closeMenu}>

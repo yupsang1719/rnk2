@@ -642,6 +642,18 @@ h3 {
   padding: 10px 18px;
 }
 .site-nav__links .nav-dropdown__menu a:hover { background: rgba(255, 255, 255, 0.04); }
+.nav-dropdown__menu { min-width: 240px; }
+.nav-dropdown__divider {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline-dark);
+}
+.site-nav__links .nav-dropdown__divider a { color: var(--sky-bright); }
+.mobile-menu .mobile-menu__sub {
+  padding-left: calc(var(--gutter) + 18px);
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
 
 /* ==========================================================================
    CERTIFICATIONS
@@ -729,6 +741,7 @@ h3 {
 .service-card:nth-child(4),
 .service-card:nth-child(5) { grid-column: span 3; }
 .service-card__button {
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -863,116 +876,26 @@ h3 {
   color: var(--sky);
 }
 
-.service-dialog {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(0px, 3vw, 40px);
-}
-.service-dialog__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 26, 48, 0.84);
-  backdrop-filter: blur(4px);
-  animation: story-fade 0.3s var(--ease);
-}
-.service-dialog__panel {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1120px;
-  height: 100%;
-  max-height: 940px;
-  overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 30px 60px rgba(8, 14, 28, 0.45);
-  animation: story-rise 0.45s var(--ease);
-}
-.service-dialog__progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  height: 3px;
-  background: var(--hairline-light);
-}
-.service-dialog__progress span {
-  display: block;
-  height: 100%;
-  background: var(--sky);
-  transform-origin: left;
-  transition: transform 0.1s linear;
-}
-.service-dialog__close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: rgba(242, 247, 251, 0.92);
-  border: 1px solid var(--hairline-light);
-  color: var(--ink);
-  cursor: pointer;
-  transition: transform 0.25s var(--ease), border-color 0.2s, color 0.2s;
-}
-.service-dialog__close:hover { border-color: var(--sky); color: var(--sky); transform: rotate(90deg); }
-.service-dialog__close svg { width: 18px; height: 18px; }
-.service-dialog__scroll {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: clamp(56px, 7vw, 88px) clamp(20px, 6vw, 80px) clamp(48px, 6vw, 80px);
-  /* Faint blueprint grid behind the story. */
+/* ---- Service page ---- */
+.service-hero__title { max-width: 24ch; }
+.service-page {
+  /* Faint blueprint grid behind the photos and text. */
   background-image:
     linear-gradient(var(--hairline-light) 1px, transparent 1px),
     linear-gradient(90deg, var(--hairline-light) 1px, transparent 1px);
   background-size: 48px 48px;
   background-position: -1px -1px;
-  background-attachment: local;
 }
-
-/* ---- Opening ---- */
-.story-head {
+.service-story { max-width: 1040px; margin-inline: auto; }
+.story-lead {
   max-width: 760px;
   margin: 0 auto clamp(48px, 7vw, 88px);
   text-align: center;
 }
-.story-head__tagline {
-  justify-content: center;
-  margin-bottom: 18px;
-  color: var(--sky);
-  animation: story-rise 0.6s 0.1s var(--ease) both;
-}
-.story-head__title {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  margin-bottom: 24px;
-  animation: story-rise 0.6s 0.18s var(--ease) both;
-}
-.story-head__lead {
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-  line-height: 1.55;
+.story-lead p {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.5;
   color: var(--ink);
-  animation: story-rise 0.6s 0.26s var(--ease) both;
-}
-.story-head__hint {
-  display: inline-block;
-  margin-top: 28px;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mid);
-  animation: story-bob 1.8s 1s ease-in-out infinite;
 }
 
 /* ---- Blocks fade and slide in as they scroll into view ---- */
@@ -1133,9 +1056,6 @@ h3 {
   margin-bottom: 28px;
 }
 
-@keyframes story-fade { from { opacity: 0; } }
-@keyframes story-rise { from { opacity: 0; transform: translateY(24px); } }
-@keyframes story-bob { 50% { transform: translateY(6px); } }
 
 @media (max-width: 760px) {
   .story-row,
@@ -1148,14 +1068,53 @@ h3 {
   .story-block,
   .story-block .story-photo,
   .story-row.is-seen .story-photo { opacity: 1; transform: none !important; transition: none; }
-  .service-dialog__backdrop,
-  .service-dialog__panel,
-  .story-head__tagline,
-  .story-head__title,
-  .story-head__lead,
-  .story-head__hint { animation: none; }
   .story-quote p { background-size: 100% 100%; transition: none; }
   .story-photo:hover img { transform: none; }
+}
+
+/* ---- Other services ---- */
+.service-others__heading { margin-bottom: 28px; }
+.service-others__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.service-others__link {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 12px 12px;
+  background: #fff;
+  border: 1px solid var(--hairline-light);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.service-others__link:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(20, 35, 63, 0.1); }
+.service-others__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+}
+.service-others__media img { width: 100%; height: 100%; object-fit: cover; }
+.service-others__icon { width: 28px; height: 28px; color: #fff; }
+.service-others__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.service-others__arrow { width: 16px; height: 16px; color: var(--sky); transition: transform 0.25s var(--ease); }
+.service-others__link:hover .service-others__arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .service-others__link:hover,
+  .service-others__link:hover .service-others__arrow { transform: none; }
 }
 
 /* ==========================================================================

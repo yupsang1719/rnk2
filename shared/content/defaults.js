@@ -64,9 +64,11 @@ export const CONTENT_DEFAULTS = {
   services: {
     label: 'SERVICES / WHAT WE DO',
     heading: 'Our services',
-    lede: 'From a new kitchen to a full extension, one team handles it from start to finish. Click a service to see the work.',
+    lede: 'From a new kitchen to a full extension, one team handles it from start to finish. Choose a service to see the work.',
     items: [
       {
+        // Not editable in the CMS: the page address (/services/kitchen) and icon.
+        slug: 'kitchen',
         icon: 'kitchen',
         title: 'Kitchen, tiling & more',
         tagline: 'Imagine it. Design it. Build it.',
@@ -86,6 +88,7 @@ export const CONTENT_DEFAULTS = {
         images: []
       },
       {
+        slug: 'structural-work',
         icon: 'structural',
         title: 'Structural work',
         tagline: 'Same space. Different use. More potential.',
@@ -102,6 +105,7 @@ export const CONTENT_DEFAULTS = {
         images: []
       },
       {
+        slug: 'boiler-plumbing',
         icon: 'plumbing',
         title: 'Boiler & plumbing',
         tagline: 'Fix it. Fit it. Feel the difference.',
@@ -118,6 +122,7 @@ export const CONTENT_DEFAULTS = {
         images: []
       },
       {
+        slug: 'brickwork-extensions',
         icon: 'brick',
         title: 'Brickwork & extensions',
         tagline: 'Plan it. Extend it. Love it.',
@@ -137,6 +142,7 @@ export const CONTENT_DEFAULTS = {
         images: []
       },
       {
+        slug: 'driveways-paving',
         icon: 'driveway',
         title: 'Driveways & paving',
         tagline: 'Lay it. Lock it. Love it.',
@@ -167,7 +173,10 @@ export const CONTENT_DEFAULTS = {
       { text: 'Driveways' },
       { text: 'Construction work A–Z' }
     ],
-    cta: 'Talk to us about this'
+    cta: 'Talk to us about this',
+    back: 'All services',
+    otherHeading: 'Other services',
+    navAll: 'All services'
   },
 
   about: {

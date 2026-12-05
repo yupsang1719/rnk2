@@ -108,7 +108,7 @@ if (fs.existsSync(indexHtml)) {
       }
     })
   )
-  // SPA fallback so /work/:slug and /admin/* survive a refresh. The published
+  // SPA fallback so /work/:slug, /services/:slug and /admin/* survive a refresh. The published
   // site copy is embedded in the page so it renders without a second request,
   // and the title/description/link-preview tags follow what's set in the CMS.
   app.get('*', async (req, res, next) => {

@@ -7,7 +7,7 @@ export default function Certifications() {
   if (!c.items?.length) return null
 
   return (
-    <section className="section section--light certifications" id="certifications">
+    <section className="section section--mist certifications" id="certifications">
       <div className="container certifications__layout">
         <div className="certifications__intro">
           {c.label && <span className="section-label">{c.label}</span>}

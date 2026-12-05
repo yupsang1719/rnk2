@@ -17,7 +17,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Certifications />
       <Services />
       {projects.length > 0 && <Work />}
       {mappable.length > 0 && <CoverageMap />}
@@ -25,6 +24,7 @@ export default function Home() {
       <TrackRecord />
       <Process />
       <Testimonial />
+      <Certifications />
       <QuoteCTA />
     </>
   )
