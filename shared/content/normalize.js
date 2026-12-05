@@ -4,6 +4,12 @@ import { CONTENT_DEFAULTS } from './defaults.js'
 // eslint-disable-next-line no-control-regex
 const CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g
 
+// Images shipped with the site in client/public/images (e.g. certification
+// logos), which the original copy can point at before anything is uploaded.
+const BUNDLED_IMAGE_RE = /^\/images\/[\w-]+(?:\/[\w-]+)*\.(?:jpe?g|png|webp|svg)$/i
+const isBundledImage = (img) =>
+  BUNDLED_IMAGE_RE.test(String(img?.url)) && BUNDLED_IMAGE_RE.test(String(img?.thumbUrl || img?.url))
+
 const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)))
 const isObject = (v) => v && typeof v === 'object' && !Array.isArray(v)
 
@@ -44,7 +50,7 @@ function cleanField(field, value, fallback, path, ctx) {
       return s
     }
     case 'image':
-      if (!isObject(value) || !ctx.isOwnImage(value)) return null
+      if (!isObject(value) || !(ctx.isOwnImage(value) || isBundledImage(value))) return null
       return { url: String(value.url), thumbUrl: String(value.thumbUrl || value.url) }
     case 'gallery': {
       const items = (Array.isArray(value) ? value : []).filter((img) => isObject(img) && ctx.isOwnImage(img))

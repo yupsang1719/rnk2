@@ -8,6 +8,7 @@ const when = (d) => (d ? fmt.format(new Date(d)) : '')
 
 // Which page to open when previewing each tab.
 const PREVIEW_PATH = {
+  certifications: '/#certifications',
   services: '/#services',
   about: '/about',
   work: '/#work',

@@ -1,4 +1,5 @@
 import Hero from '../components/Hero'
+import Certifications from '../components/Certifications'
 import Services from '../components/Services'
 import Work from '../components/Work'
 import CoverageMap from '../components/CoverageMap'
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Certifications />
       <Services />
       {projects.length > 0 && <Work />}
       {mappable.length > 0 && <CoverageMap />}

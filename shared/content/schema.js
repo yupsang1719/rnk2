@@ -16,7 +16,8 @@
  *   text      one line of plain text
  *   textarea  a few lines of plain text
  *   richtext  paragraphs (blank line between) and "- " bullet points
- *   image     an uploaded photo ({ url, thumbUrl }), always optional
+ *   image     an uploaded photo ({ url, thumbUrl }), always optional — or one
+ *             of the site's own files under /images (original copy only)
  *   gallery   several uploaded photos ({ url, thumbUrl, alt }), first is the cover
  *   list      items made of `fields`; `fixed` lists can't change length
  * -----------------------------------------------------------------------
@@ -74,6 +75,31 @@ export const CONTENT_SCHEMA = [
       { key: 'statGuaranteeLabel', label: 'Stat label — guarantee', type: 'text', max: 40 },
       { key: 'statGuaranteeUnit', label: 'Stat — word after the guarantee years', type: 'text', max: 20, hint: 'e.g. YR — shown as “10 YR”.' },
       { key: 'statOnTimeLabel', label: 'Stat label — on time', type: 'text', max: 40 }
+    ]
+  },
+  {
+    key: 'certifications',
+    title: 'Certifications',
+    intro: 'The “certified & registered” logos under the first screen of the homepage. With no certifications, the section is hidden.',
+    fields: [
+      sectionLabel,
+      heading,
+      { key: 'lede', label: 'Intro text', type: 'textarea', max: 400, optional: true },
+      {
+        key: 'items',
+        label: 'Certifications',
+        type: 'list',
+        min: 0,
+        max: 12,
+        itemLabel: 'Certification',
+        hint: 'Only list schemes RNK2 (or the engineer doing the work) is currently registered with. Adding the registration number lets customers check it.',
+        fields: [
+          { key: 'name', label: 'Name', type: 'text', max: 80 },
+          { key: 'logo', label: 'Logo', type: 'image', hint: 'Shown on a white card, so logos with a white or transparent background look best.' },
+          { key: 'detail', label: 'Short description', type: 'textarea', max: 240, optional: true },
+          { key: 'number', label: 'Registration number', type: 'text', max: 60, optional: true, hint: 'e.g. Gas Safe 123456 — shown under the description.' }
+        ]
+      }
     ]
   },
   {

@@ -41,6 +41,26 @@ export const CONTENT_DEFAULTS = {
     statOnTimeLabel: 'Delivered on time'
   },
 
+  certifications: {
+    label: 'CERTIFIED & REGISTERED',
+    heading: 'Our certifications',
+    lede: 'Gas and electrical work is carried out and certified properly, so your home is safe, legal and ready for any inspection.',
+    items: [
+      {
+        name: 'Gas Safe Register',
+        logo: { url: '/images/cert/gas-safe.jpg', thumbUrl: '/images/cert/gas-safe.jpg' },
+        detail: 'Boilers, heaters and gas appliances installed, serviced and certified by Gas Safe registered engineers.',
+        number: ''
+      },
+      {
+        name: 'EICR — Electrical Certificate',
+        logo: { url: '/images/cert/eicr.jpg', thumbUrl: '/images/cert/eicr.jpg' },
+        detail: 'Electrical Installation Condition Reports for homeowners and landlords, so you know your wiring is safe and compliant.',
+        number: ''
+      }
+    ]
+  },
+
   services: {
     label: 'SERVICES / WHAT WE DO',
     heading: 'Our services',
