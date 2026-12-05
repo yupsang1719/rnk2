@@ -66,6 +66,50 @@ export function IconManagement(props) {
   )
 }
 
+export function IconKitchen(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="10" width="18" height="11" rx="0.5" />
+      <path d="M3 14h18M12 14v7" />
+      <path d="M7 10V7a2 2 0 0 1 4 0" />
+      <path d="M15 4v6M17.5 4v6M15 7h2.5" />
+    </svg>
+  )
+}
+
+export function IconPlumbing(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 9h10a4 4 0 0 1 4 4v1" />
+      <path d="M4 13h9a1 1 0 0 1 1 1" />
+      <path d="M4 7v8" />
+      <path d="M9 9V6M7 6h4" />
+      <path d="M16 14h4" />
+      <path d="M18 17.5c-.7 1-1 1.7-1 2.2a1 1 0 0 0 2 0c0-.5-.3-1.2-1-2.2Z" />
+    </svg>
+  )
+}
+
+export function IconBrick(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="0.5" />
+      <path d="M3 9.33h18M3 14.67h18" />
+      <path d="M9 4v5.33M15 4v5.33M6 9.33v5.34M12 9.33v5.34M18 9.33v5.34M9 14.67V20M15 14.67V20" />
+    </svg>
+  )
+}
+
+export function IconDriveway(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M9 3 4 21M15 3l5 18" />
+      <path d="M7.4 9h9.2M5.8 15h12.4" />
+      <path d="M12 9v6M9.5 3.5v5M14.5 3.5v5M9 15v6M15 15v6" />
+    </svg>
+  )
+}
+
 export function IconArrow(props) {
   return (
     <svg {...base} {...props}>

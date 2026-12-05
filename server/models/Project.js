@@ -7,6 +7,11 @@ export const PROJECT_TYPES = [
   'Garage conversion',
   'New build',
   'Renovation / refurbishment',
+  'Kitchen & tiling',
+  'Plumbing & heating',
+  'Brickwork',
+  'Driveway & paving',
+  'Commercial',
   'Other'
 ]
 

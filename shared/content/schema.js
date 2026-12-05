@@ -17,6 +17,7 @@
  *   textarea  a few lines of plain text
  *   richtext  paragraphs (blank line between) and "- " bullet points
  *   image     an uploaded photo ({ url, thumbUrl }), always optional
+ *   gallery   several uploaded photos ({ url, thumbUrl, alt }), first is the cover
  *   list      items made of `fields`; `fixed` lists can't change length
  * -----------------------------------------------------------------------
  */
@@ -37,7 +38,7 @@ export const CONTENT_SCHEMA = [
         type: 'list',
         fixed: true,
         itemLabel: 'Link',
-        hint: '“Work” is hidden automatically while there are no published projects.',
+        hint: '“Work” is hidden automatically while there are no published projects. The “About us” menu is edited under About us.',
         fields: [{ key: 'label', label: 'Text', type: 'text', max: 30 }]
       },
       { key: 'ctaLabel', label: 'Button text', type: 'text', max: 40 }
@@ -92,6 +93,72 @@ export const CONTENT_SCHEMA = [
         fields: [
           { key: 'title', label: 'Title', type: 'text', max: 60 },
           { key: 'desc', label: 'Description', type: 'textarea', max: 240 }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'services',
+    title: 'Services',
+    intro: 'The service cards with photos. Clicking a card opens its photos and full description.',
+    fields: [
+      sectionLabel,
+      heading,
+      lede,
+      {
+        key: 'items',
+        label: 'Services',
+        type: 'list',
+        fixed: true,
+        itemLabel: 'Service',
+        fields: [
+          { key: 'title', label: 'Name', type: 'text', max: 60 },
+          { key: 'tagline', label: 'Tagline', type: 'text', max: 60, hint: 'Short and punchy, e.g. IMAGINE IT. DESIGN IT. BUILD IT.' },
+          { key: 'summary', label: 'Card text', type: 'textarea', max: 400, hint: 'Shown on the card before it is clicked.' },
+          { key: 'heading', label: 'Full description — heading', type: 'text', max: 120 },
+          { key: 'body', label: 'Full description', type: 'richtext', max: 4000, hint: 'Shown when the card is clicked. Leave a blank line between paragraphs.' },
+          { key: 'images', label: 'Photos', type: 'gallery', max: 24, hint: 'The first photo is shown on the card. Without photos the card shows an icon.' }
+        ]
+      },
+      { key: 'listHeading', label: 'Full services list — heading', type: 'text', max: 80 },
+      {
+        key: 'list',
+        label: 'Full services list',
+        type: 'list',
+        min: 0,
+        max: 30,
+        itemLabel: 'Service',
+        fields: [{ key: 'text', label: 'Service', type: 'text', max: 80 }]
+      },
+      { key: 'cta', label: 'Button in the full description', type: 'text', max: 40 }
+    ]
+  },
+  {
+    key: 'about',
+    title: 'About us',
+    intro: 'The About us page (/about), its Meet the team section and the menu that opens them.',
+    fields: [
+      { key: 'navLabel', label: 'Menu — “About us” text', type: 'text', max: 30 },
+      { key: 'navTeamLabel', label: 'Menu — “Meet the team” text', type: 'text', max: 30 },
+      { key: 'eyebrow', label: 'Small text above the title', type: 'text', max: 60 },
+      { key: 'title', label: 'Page title', type: 'text', max: 80 },
+      { key: 'body', label: 'About text', type: 'richtext', max: 3000, hint: 'Leave a blank line between paragraphs.' },
+      { key: 'teamLabel', label: 'Team — small label', type: 'text', max: 60 },
+      { key: 'teamHeading', label: 'Team — heading', type: 'text', max: 80 },
+      {
+        key: 'team',
+        label: 'Team members',
+        type: 'list',
+        min: 0,
+        max: 12,
+        itemLabel: 'Person',
+        fields: [
+          { key: 'name', label: 'Name', type: 'text', max: 80 },
+          { key: 'role', label: 'Job title', type: 'text', max: 80 },
+          { key: 'photo', label: 'Photo', type: 'image' },
+          { key: 'messageHeading', label: 'Message — heading', type: 'text', max: 80, optional: true },
+          { key: 'message', label: 'Message', type: 'richtext', max: 4000, optional: true, hint: 'Leave a blank line between paragraphs.' },
+          { key: 'signoff', label: 'Sign-off', type: 'text', max: 120, optional: true, hint: 'e.g. Ram Dhakal, Director | RNK2 Properties Ltd' }
         ]
       }
     ]

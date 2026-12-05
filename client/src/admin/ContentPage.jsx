@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CONTENT_SCHEMA } from '@shared/content/schema.js'
 import { api } from './api'
-import { SingleUploader } from './PhotoUploader'
+import { GalleryUploader, SingleUploader } from './PhotoUploader'
 
 const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 const when = (d) => (d ? fmt.format(new Date(d)) : '')
@@ -9,6 +9,8 @@ const when = (d) => (d ? fmt.format(new Date(d)) : '')
 // Which page to open when previewing each tab.
 const PREVIEW_PATH = {
   capabilities: '/#capabilities',
+  services: '/#services',
+  about: '/about',
   work: '/#work',
   coverage: '/#coverage',
   process: '/#process',
@@ -17,7 +19,8 @@ const PREVIEW_PATH = {
   notFound: '/this-page-does-not-exist'
 }
 
-const emptyItem = (field) => Object.fromEntries(field.fields.map((f) => [f.key, f.type === 'image' ? null : '']))
+const emptyValue = (f) => (f.type === 'image' ? null : f.type === 'gallery' || f.type === 'list' ? [] : '')
+const emptyItem = (field) => Object.fromEntries(field.fields.map((f) => [f.key, emptyValue(f)]))
 const isText = (field) => ['text', 'textarea', 'richtext'].includes(field.type)
 
 // ---------------------------------------------------------------- fields
@@ -28,8 +31,22 @@ function Counter({ value, max }) {
   return <span className={`adm-count${n > max * 0.9 ? ' is-near' : ''}`}>{n} / {max}</span>
 }
 
+// Several uploads can finish between renders, so each new photo is added to
+// the latest list rather than the one this render saw.
+function GalleryInput({ value, onChange }) {
+  const latest = useRef(value || [])
+  latest.current = value || []
+  const set = (next) => {
+    latest.current = next
+    onChange(next)
+  }
+  return <GalleryUploader images={latest.current} onChange={set} onAdd={(img) => set([...latest.current, { ...img, alt: '' }])} />
+}
+
 function FieldInput({ field, value, onChange, id }) {
   switch (field.type) {
+    case 'gallery':
+      return <GalleryInput value={value} onChange={onChange} />
     case 'textarea':
     case 'richtext':
       return (

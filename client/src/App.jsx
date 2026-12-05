@@ -8,6 +8,7 @@ import PreviewBar from './components/PreviewBar'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import PrivacyPolicy from './pages/PrivacyPolicy'
+import About from './pages/About'
 import NotFound from './pages/NotFound'
 import { SiteDataProvider } from './SiteData'
 
@@ -24,6 +25,7 @@ function PublicSite() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work/:slug" element={<ProjectDetail />} />
+          <Route path="/about" element={<About />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

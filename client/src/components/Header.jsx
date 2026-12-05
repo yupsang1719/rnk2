@@ -1,16 +1,45 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { IconArrow } from './icons'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { IconArrow, IconChevron } from './icons'
 import { useContent } from '../SiteData'
 import SmartLink from './SmartLink'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { projects, c } = useContent('header')
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const aboutRef = useRef(null)
+  const { projects, c, content } = useContent('header')
+  const about = content.about
   const links = c.navLinks.filter((link) => link.href !== '/#work' || projects.length > 0)
+  const aboutLinks = [
+    { label: about.navLabel, href: '/about' },
+    ...(about.team.length > 0 ? [{ label: about.navTeamLabel, href: '/about#team' }] : [])
+  ]
+  const { pathname, hash } = useLocation()
 
   const closeMenu = () => setOpen(false)
+
+  // Close the About us dropdown on navigation, outside clicks and Escape.
+  useEffect(() => setAboutOpen(false), [pathname, hash])
+  useEffect(() => {
+    if (!aboutOpen) return undefined
+    const onPointer = (e) => {
+      if (!aboutRef.current?.contains(e.target)) setAboutOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setAboutOpen(false)
+        aboutRef.current?.querySelector('button')?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [aboutOpen])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -39,6 +68,28 @@ export default function Header() {
                 <SmartLink to={link.href}>{link.label}</SmartLink>
               </li>
             ))}
+            <li
+              className={`nav-dropdown${aboutOpen ? ' is-open' : ''}`}
+              ref={aboutRef}
+            >
+              <button
+                type="button"
+                className="nav-dropdown__toggle"
+                aria-expanded={aboutOpen}
+                aria-controls="about-menu"
+                onClick={() => setAboutOpen((v) => !v)}
+              >
+                {about.navLabel}
+                <IconChevron className="nav-dropdown__chevron" aria-hidden="true" />
+              </button>
+              <ul id="about-menu" className="nav-dropdown__menu">
+                {aboutLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link to={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
           </ul>
           <SmartLink to={c.ctaHref} className="btn btn--primary">
             {c.ctaLabel}
@@ -73,6 +124,11 @@ export default function Header() {
           <SmartLink key={i} to={link.href} onClick={closeMenu}>
             {link.label}
           </SmartLink>
+        ))}
+        {aboutLinks.map((link) => (
+          <Link key={link.href} to={link.href} onClick={closeMenu}>
+            {link.label}
+          </Link>
         ))}
         <SmartLink to={c.ctaHref} className="btn btn--primary" onClick={closeMenu}>
           {c.ctaLabel}

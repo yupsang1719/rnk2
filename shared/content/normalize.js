@@ -46,6 +46,16 @@ function cleanField(field, value, fallback, path, ctx) {
     case 'image':
       if (!isObject(value) || !ctx.isOwnImage(value)) return null
       return { url: String(value.url), thumbUrl: String(value.thumbUrl || value.url) }
+    case 'gallery': {
+      const items = (Array.isArray(value) ? value : []).filter((img) => isObject(img) && ctx.isOwnImage(img))
+      const max = field.max ?? 24
+      if (items.length > max) ctx.problems.push(`${where}: at most ${max} photos.`)
+      return items.slice(0, max).map((img) => ({
+        url: String(img.url),
+        thumbUrl: String(img.thumbUrl || img.url),
+        alt: cleanString(img.alt, { type: 'text' }).slice(0, 200)
+      }))
+    }
     case 'list': {
       const items = Array.isArray(value) ? value : []
       const label = (i) => [...path, field.label, `${field.itemLabel || 'Item'} ${i + 1}`]
