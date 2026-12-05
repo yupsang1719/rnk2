@@ -127,24 +127,6 @@ export default function QuoteForm() {
           )}
         </div>
 
-        <div className={fieldClass('email')}>
-          <label htmlFor="email">{c.emailLabel}</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={handleChange('email')}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-          />
-          {errors.email && (
-            <span className="field__error" id="email-error">
-              {errors.email}
-            </span>
-          )}
-        </div>
-
         <div className={fieldClass('phone')}>
           <label htmlFor="phone">{c.phoneLabel}</label>
           <input
@@ -159,6 +141,24 @@ export default function QuoteForm() {
           {errors.phone && (
             <span className="field__error" id="phone-error">
               {errors.phone}
+            </span>
+          )}
+        </div>
+
+        <div className={fieldClass('email')}>
+          <label htmlFor="email">{c.emailLabel}</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange('email')}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+          />
+          {errors.email && (
+            <span className="field__error" id="email-error">
+              {errors.email}
             </span>
           )}
         </div>
@@ -248,6 +248,7 @@ export default function QuoteForm() {
         <button type="submit" className="btn btn--primary" disabled={status === 'loading'}>
           {status === 'loading' ? c.sendingLabel : c.submitLabel}
         </button>
+        {c.submitNote && <p className="quote-form__note">{c.submitNote}</p>}
       </div>
 
       {statusMessage && (status === 'success' || status === 'error') && (

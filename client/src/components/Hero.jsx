@@ -1,23 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { site } from '../siteConfig'
-import { useContent, yearsSince } from '../SiteData'
-import StatCounter from './StatCounter'
+import { useContent } from '../SiteData'
 import { IconArrow, IconCheck } from './icons'
 import { hidePhotoOnError } from '../utils/imageFallback'
-
-function buildStats(s, c) {
-  return [
-    { value: yearsSince(s.establishedYear), label: c.statYearsLabel },
-    { value: s.projectsCompleted, label: c.statProjectsLabel },
-    { value: s.guaranteeYears ? `${s.guaranteeYears} ${c.statGuaranteeUnit}` : '', label: c.statGuaranteeLabel },
-    { value: s.onTimePercent, label: c.statOnTimeLabel }
-  ].filter((stat) => stat.value)
-}
 
 export default function Hero() {
   const heroRef = useRef(null)
   const { settings, projects, c } = useContent('hero')
-  const stats = buildStats(settings, c)
   const eyebrow = [
     c.eyebrow,
     settings.region,
@@ -50,13 +39,11 @@ export default function Hero() {
     <section className="hero" id="top" ref={heroRef}>
       <img className="hero__photo" src={c.image?.url || site.defaultHeroImage} alt="" onError={hidePhotoOnError} />
       <div className="hero__scrim" aria-hidden="true" />
-      <div className="hero__tick" aria-hidden="true" />
 
       <div className="container hero__inner">
         <div className="hero__layout">
           <div className="hero__content">
             <div className="hero__frame">
-              <span className="hero__frame-tag mono">FIG. 01</span>
               <p className="eyebrow hero__eyebrow">{eyebrow}</p>
               <h1 className="hero__title">
                 {c.titleBefore} <span className="highlight">{c.titleHighlight}</span> {c.titleAfter}
@@ -96,17 +83,6 @@ export default function Hero() {
             </a>
           </aside>
         </div>
-
-        {stats.length > 0 && (
-          <div className="stat-strip">
-            {stats.map((stat, i) => (
-              <div className="stat-strip__item" key={i}>
-                <StatCounter className="stat-strip__value" value={stat.value} />
-                <span className="stat-strip__label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   )

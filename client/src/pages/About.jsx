@@ -29,7 +29,6 @@ export default function About() {
   return (
     <>
       <section className="hero project-hero">
-        <div className="hero__tick" aria-hidden="true" />
         <div className="container hero__inner">
           {c.eyebrow && <span className="eyebrow project-hero__eyebrow">{c.eyebrow}</span>}
           <h1 className="project-hero__title">{c.title}</h1>

@@ -42,7 +42,8 @@ export const CONTENT_SCHEMA = [
         hint: '“Work” is hidden automatically while there are no published projects. The “About us” menu is edited under About us.',
         fields: [{ key: 'label', label: 'Text', type: 'text', max: 30 }]
       },
-      { key: 'ctaLabel', label: 'Button text', type: 'text', max: 40 }
+      { key: 'ctaLabel', label: 'Button text', type: 'text', max: 40 },
+      { key: 'mobileCallLabel', label: 'Mobile bar — call button', type: 'text', max: 20, hint: 'Shown on phones in the bar fixed to the bottom of the screen, next to the quote button.' }
     ]
   },
   {
@@ -200,15 +201,6 @@ export const CONTENT_SCHEMA = [
     ]
   },
   {
-    key: 'divider',
-    title: 'Drawing band',
-    intro: 'The thin blueprint strip between the map and the track record.',
-    fields: [
-      { key: 'left', label: 'Left text', type: 'text', max: 40 },
-      { key: 'right', label: 'Right text', type: 'text', max: 40 }
-    ]
-  },
-  {
     key: 'trackRecord',
     title: 'Track record',
     intro: 'The dark band of big numbers. The numbers come from Company details; anything without one is hidden.',
@@ -294,6 +286,7 @@ export const CONTENT_SCHEMA = [
       { key: 'consentLinkText', label: 'Form — privacy policy link text', type: 'text', max: 60 },
       { key: 'submitLabel', label: 'Form — send button', type: 'text', max: 40 },
       { key: 'sendingLabel', label: 'Form — button while sending', type: 'text', max: 40 },
+      { key: 'submitNote', label: 'Form — note next to the button', type: 'text', max: 80 },
       { key: 'successMessage', label: 'Message after sending', type: 'text', max: 200 },
       { key: 'errorMessage', label: 'Message when details need fixing', type: 'text', max: 200 },
       { key: 'networkError', label: 'Message when the site can’t be reached', type: 'text', max: 200 },

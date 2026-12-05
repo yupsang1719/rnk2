@@ -11,6 +11,7 @@ export const CONTENT_DEFAULTS = {
       { label: 'Process', href: '/#process' }
     ],
     ctaLabel: 'Request a quote',
+    mobileCallLabel: 'Call us',
     // Not editable in the CMS: where the button goes.
     ctaHref: '/#quote'
   },
@@ -62,7 +63,7 @@ export const CONTENT_DEFAULTS = {
   },
 
   services: {
-    label: 'SERVICES / WHAT WE DO',
+    label: 'WHAT WE DO',
     heading: 'Our services',
     lede: 'From a new kitchen to a full extension, one team handles it from start to finish. Choose a service to see the work.',
     items: [
@@ -224,7 +225,7 @@ export const CONTENT_DEFAULTS = {
   },
 
   work: {
-    label: 'SEC.02 / SELECTED WORK',
+    label: 'SELECTED WORK',
     heading: 'Recent projects',
     lede: 'A selection of finished jobs — each one designed, approved and built by the same team.',
     filterAll: 'All',
@@ -237,19 +238,14 @@ export const CONTENT_DEFAULTS = {
   },
 
   coverage: {
-    label: 'SEC.03 / WHERE WE BUILD',
+    label: 'WHERE WE BUILD',
     headingPrefix: 'Recent work across',
     headingFallback: 'Where we’ve built',
     caption: 'Zoom or pan to explore, or use the list below.'
   },
 
-  divider: {
-    left: 'SCALE N.T.S.',
-    right: 'DWG. RNK2-001'
-  },
-
   trackRecord: {
-    label: 'SEC.04 / TRACK RECORD',
+    label: 'TRACK RECORD',
     heading: 'Built on delivery',
     yearsUnit: 'YRS',
     yearsLabel: 'Years building',
@@ -261,7 +257,7 @@ export const CONTENT_DEFAULTS = {
   },
 
   process: {
-    label: 'SEC.05 / HOW IT WORKS',
+    label: 'HOW IT WORKS',
     heading: 'The process',
     lede: 'Four stages. One team, start to finish.',
     steps: [
@@ -273,12 +269,12 @@ export const CONTENT_DEFAULTS = {
   },
 
   testimonials: {
-    label: 'SEC.06 / IN THEIR WORDS',
+    label: 'IN THEIR WORDS',
     items: []
   },
 
   quote: {
-    label: 'SEC.07 / GET A QUOTE',
+    label: 'GET A QUOTE',
     heading: 'Start with a conversation',
     lede:
       'Tell us about your project and we’ll get back to you within one working day to arrange a site visit. No obligation, no generic sales pitch — just a straight answer on what’s possible.',
@@ -307,6 +303,7 @@ export const CONTENT_DEFAULTS = {
     consentLinkText: 'Privacy Policy',
     submitLabel: 'Request a quote',
     sendingLabel: 'Sending…',
+    submitNote: 'We reply within one working day.',
     successMessage: 'Thanks — we’ll be in touch within one working day.',
     errorMessage: 'A few details need a second look — check the form and try again.',
     networkError: 'We couldn’t reach the server. Check your connection and try again.',
@@ -344,7 +341,7 @@ export const CONTENT_DEFAULTS = {
     beforeAfterHeading: 'Before & after',
     beforeTag: 'Before',
     afterTag: 'After',
-    moreLabel: 'SEC.08 / MORE PROJECTS',
+    moreLabel: 'MORE PROJECTS',
     moreHeading: 'Other work'
   },
 
@@ -406,7 +403,7 @@ export const CONTENT_DEFAULTS = {
   },
 
   notFound: {
-    label: 'ERR.404',
+    label: 'ERROR 404',
     heading: 'Page not found',
     text: 'That page doesn’t exist, or the project may have been taken down.',
     button: 'Back to the homepage'

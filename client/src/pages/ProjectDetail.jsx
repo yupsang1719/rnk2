@@ -48,16 +48,12 @@ export default function ProjectDetail() {
   return (
     <>
       <section className="hero project-hero">
-        <div className="hero__tick" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="project-hero__meta">
             <Link to="/#work" className="project-hero__back mono">
               <IconArrow className="project-hero__back-icon" />
               {c.back}
             </Link>
-            <span className="project-hero__tag mono">
-              {`FIG. ${String(projectIndex + 1).padStart(2, '0')}`}
-            </span>
           </div>
 
           {project.type && <span className="eyebrow project-hero__eyebrow">{project.type}</span>}

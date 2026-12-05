@@ -30,16 +30,14 @@ export default function ServicePage() {
   return (
     <>
       <section className="hero project-hero service-hero">
-        <div className="hero__tick" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="project-hero__meta">
             <Link to="/#services" className="project-hero__back mono">
               <IconArrow className="project-hero__back-icon" />
               {c.back}
             </Link>
-            <span className="project-hero__tag mono">{service.title}</span>
           </div>
-          {service.tagline && <span className="eyebrow project-hero__eyebrow">{service.tagline}</span>}
+          {service.tagline && <span className="badge-outline project-hero__eyebrow">{service.tagline}</span>}
           <h1 className="project-hero__title service-hero__title">{service.heading || service.title}</h1>
         </div>
       </section>

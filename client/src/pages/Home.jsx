@@ -3,7 +3,6 @@ import Certifications from '../components/Certifications'
 import Services from '../components/Services'
 import Work from '../components/Work'
 import CoverageMap from '../components/CoverageMap'
-import DividerBand from '../components/DividerBand'
 import TrackRecord from '../components/TrackRecord'
 import Process from '../components/Process'
 import Testimonial from '../components/Testimonial'
@@ -20,7 +19,6 @@ export default function Home() {
       <Services />
       {projects.length > 0 && <Work />}
       {mappable.length > 0 && <CoverageMap />}
-      <DividerBand />
       <TrackRecord />
       <Process />
       <Testimonial />

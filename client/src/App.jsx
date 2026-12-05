@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import PreviewBar from './components/PreviewBar'
+import MobileActionBar from './components/MobileActionBar'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -33,6 +34,7 @@ function PublicSite() {
         </Routes>
       </main>
       <Footer />
+      <MobileActionBar />
       <PreviewBar />
     </SiteDataProvider>
   )

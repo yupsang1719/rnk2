@@ -33,11 +33,11 @@ export default function Services() {
                     )}
                   </span>
                   <span className="service-card__body">
-                    {service.tagline && <span className="service-card__tagline mono">{service.tagline}</span>}
+                    {service.tagline && <span className="service-card__tagline badge-outline">{service.tagline}</span>}
                     <span className="service-card__title">{service.title}</span>
                     {service.summary && <span className="service-card__summary">{service.summary}</span>}
                     <span className="service-card__more mono">
-                      Read more
+                      Take a look
                       <IconArrow className="service-card__more-icon" />
                     </span>
                   </span>
