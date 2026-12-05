@@ -878,14 +878,6 @@ h3 {
 
 /* ---- Service page ---- */
 .service-hero__title { max-width: 24ch; }
-.service-page {
-  /* Faint blueprint grid behind the photos and text. */
-  background-image:
-    linear-gradient(var(--hairline-light) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hairline-light) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-}
 .service-story { max-width: 1040px; margin-inline: auto; }
 .story-lead {
   max-width: 760px;
