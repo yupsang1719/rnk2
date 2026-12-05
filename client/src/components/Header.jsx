@@ -59,6 +59,7 @@ function NavDropdown({ id, label, links }) {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const { projects, c, content } = useContent('header')
   const { about, services } = content
   const links = c.navLinks.filter((link) => link.href !== '/#work' || projects.length > 0)
@@ -75,14 +76,23 @@ export default function Header() {
   const closeMenu = () => setOpen(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 8)
+      // Tuck the bar away while reading down the page; bring it back on any scroll up.
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 480)
+        lastY = y
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
       <div className="container site-header__bar">
         <Link to="/" className="wordmark" aria-label="RNK2 Properties Ltd — home">
           <img
