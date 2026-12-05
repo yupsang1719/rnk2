@@ -3514,3 +3514,82 @@ h3 { font-size: clamp(1.15rem, 1.6vw, 1.35rem); font-weight: 600; letter-spacing
 @media (prefers-reduced-motion: reduce) {
   .team-portrait__seal { transform: rotate(-6deg); }
 }
+
+/* ==========================================================================
+   HOMEPAGE — brand monogram touches
+   ========================================================================== */
+/* Reusable navy seal carrying the gradient "R". */
+.brand-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: var(--grad-dark);
+  border: 3px solid #fff;
+  box-shadow: 0 12px 28px rgba(14, 24, 48, 0.28);
+}
+.brand-seal__mark {
+  width: 30px;
+  aspect-ratio: 193 / 156;
+  background: linear-gradient(140deg, #8FC6F5 0%, #A9B8FF 55%, #7FE0F5 100%);
+  -webkit-mask: url("/logos/rnk2-icon.svg") no-repeat center / contain;
+  mask: url("/logos/rnk2-icon.svg") no-repeat center / contain;
+}
+
+/* 1. Hero: the "R" etched faintly into the corner of the quote card. */
+.hero__quote-card { position: relative; overflow: hidden; isolation: isolate; }
+.hero__quote-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 210px;
+  aspect-ratio: 193 / 156;
+  right: -46px;
+  bottom: -38px;
+  opacity: 0.14;
+  transform: rotate(-10deg);
+  background: linear-gradient(140deg, #8FC6F5 0%, #A9B8FF 55%, #7FE0F5 100%);
+  -webkit-mask: url("/logos/rnk2-icon.svg") no-repeat center / contain;
+  mask: url("/logos/rnk2-icon.svg") no-repeat center / contain;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+.hero__quote-card:hover::after { opacity: 0.22; transform: rotate(-4deg) translate(-6px, -4px); }
+
+/* 2. Process: a gradient track over the steps that ends in the seal — the finish line. */
+.process-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 44px 0 -24px;
+  height: 56px;
+  opacity: 1;
+  transform: none;
+}
+.process-track__line {
+  flex: 1;
+  height: 3px;
+  margin-right: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(46, 123, 196, 0.15), var(--sky) 40%, var(--cyan));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease);
+}
+.process-track.is-visible .process-track__line { transform: scaleX(1); }
+.process-track__seal {
+  transform: scale(0) rotate(-25deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s;
+}
+.process-track.is-visible .process-track__seal { transform: scale(1) rotate(-6deg); }
+.process-track__seal:hover { transform: scale(1.08) rotate(0deg) !important; transition-delay: 0s; }
+.process-list { margin-top: 40px; }
+@media (max-width: 900px) {
+  .process-track { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-track__line,
+  .process-track__seal { transform: none; transition: none; }
+}

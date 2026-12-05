@@ -11,6 +11,13 @@ export default function Process() {
         {c.heading && <h2>{c.heading}</h2>}
         {c.lede && <p className="lede">{c.lede}</p>}
 
+        <Reveal as="div" className="process-track" aria-hidden="true">
+          <span className="process-track__line" />
+          <span className="brand-seal process-track__seal">
+            <span className="brand-seal__mark" />
+          </span>
+        </Reveal>
+
         <div className="process-list">
           {c.steps.map((step, i) => (
             <Reveal
